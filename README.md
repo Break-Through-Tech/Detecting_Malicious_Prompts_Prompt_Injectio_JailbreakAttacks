@@ -1,4 +1,5 @@
-# AI Studio Challenge Project Title
+# Detecting Malicious LLM Prompts: A Classifier for Prompt Injection and Jailbreak Attacks
+
 
 > 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
 
@@ -15,14 +16,13 @@
 
 ---
 
-## 🎯 **Project Highlights**
+## 🎯 **Project Highlights (Initial Draft)**
 
-**Example:**
+- Building a classifier to detect malicious LLM prompts, including prompt injection and jailbreak attacks.
+- Using TF‑IDF and neural embeddings as feature representations for classical ML models and a feedforward neural network.
+- Exploring patterns in benign vs. adversarial prompts to understand how attacks are constructed.
+- Creating a lightweight guardrail-style demo to show how the classifier could intercept malicious prompts before reaching an LLM.
 
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
 
 ---
 
@@ -42,45 +42,59 @@
 
 **Describe:**
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+- This project is part of the Break Through Tech AI Studio program in collaboration with FinTech.  
+The objective is to investigate security risks in LLM-powered applications by detecting malicious user prompts before they reach production systems.
+- Prompt injection and jailbreak attacks can cause LLMs to leak sensitive data, override safety rules, or execute unintended instructions.  
+Our team is developing a supervised machine learning classifier that uses NLP text vectorization techniques to identify these attacks reliably.
+- The project spans four months, covering threat modeling, feature engineering, baseline models, neural models, and final evaluation.
 
 ---
 
-## 📊 **Data Exploration**
+## 📊 **Data Exploration (Initial Draft)**
 
-**You might consider describing the following (as applicable):**
+### Dataset
+We are using the PromptGame dataset, which contains:
+- Benign prompts
+- Adversarial prompts designed to test LLM security
+- Multiple attack types (e.g., direct injection, jailbreak attempts, role-play attacks, encoding-based attacks)
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+### Format
+The dataset is provided in CSV, TSV, and JSON formats.
 
-**Potential visualizations to include:**
+### Planned EDA
+Before modeling, we will:
+- Inspect label distribution (benign vs. malicious)
+- Examine text length patterns
+- Identify common tokens and structures in adversarial prompts
+- Check for inconsistencies or duplicate entries
+- Document any preprocessing needs (e.g., cleaning, normalization)
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+These insights will guide feature engineering and preprocessing.
+
 
 ---
 
-## 🧠 **Model Development**
+## 🧠 **Model Development (Initial Draft)**
 
-**You might consider describing the following (as applicable):**
+### Planned Models
+- Classical ML models using TF‑IDF features (e.g., Logistic Regression, SVM)
+- A feedforward neural network using dense embeddings
 
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+### Planned Training Setup
+- Train/validation split
+- Evaluation using precision, recall, and F1 score
+- Special attention to false negatives due to security implications
 
+### Planned Feature Engineering
+- TF‑IDF vectorization
+- Optionally: pretrained sentence embeddings (e.g., Sentence-Transformers)
 
 ---
 
 ## 📈 **Results & Key Findings**
 
-**You might consider describing the following (as applicable):**
+*To be completed once models are trained and evaluated.*
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
 
 **Potential visualizations to include:**
 
@@ -90,11 +104,13 @@
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
+- Complete EDA and preprocessing pipeline
+- Train baseline classical models
+- Train neural network model
+- Compare performance across models
+- Conduct error analysis and fairness review
+- Prepare final documentation and presentation
 
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
 
 ---
 
@@ -113,6 +129,6 @@ Cite relevant papers, articles, or resources that supported your project.
 
 ---
 
-## 🙏 **Acknowledgements** (Optional but encouraged)
+## 🙏 **Acknowledgements** 
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+We thank our Challenge Advisor, AI Studio Coach, and Break Through Tech staff for their guidance and support.
